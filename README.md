@@ -1,5 +1,7 @@
 # .NET MAUI: a `TitleBar` that was removed and set again no longer dims in an inactive window
 
+Reported as [dotnet/maui#42506](https://github.com/dotnet/maui/issues/42506).
+
 ```csharp
 var titleBar = new TitleBar { Title = "TITLEBAR" };
 window.TitleBar = titleBar;
