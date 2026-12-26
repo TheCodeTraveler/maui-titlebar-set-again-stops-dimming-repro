@@ -14,12 +14,16 @@ The same `TitleBar` instance stops following the window: on Windows its title st
 On Windows:
 
 ```sh
-dotnet build -t:Run -f net11.0-windows10.0.19041.0 -p:TargetFrameworks=net11.0-windows10.0.19041.0
+dotnet run -f net11.0-windows10.0.19041.0
 ```
 
 The app removes its title bar and sets it again after 2 seconds. Then click another window.
 
-On a Mac, use `-f net11.0-maccatalyst -p:TargetFrameworks=net11.0-maccatalyst`. Set the environment variable `REPRO_CASE` to `set-again-rtl` for the `FlowDirection` case.
+On a Mac, for the `FlowDirection` case:
+
+```sh
+dotnet build -f net11.0-maccatalyst && open --env REPRO_CASE=set-again-rtl bin/Debug/net11.0-maccatalyst/maccatalyst-arm64/Repro.app
+```
 
 ## Results (.NET MAUI 11.0.20)
 
