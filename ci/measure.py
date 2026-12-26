@@ -12,4 +12,7 @@ x, y, width, height, window = map(int, re.findall(
 picture = Image.open(picture_path).convert("L")
 scale = picture.width / window
 title = picture.crop((int(x * scale), int(y * scale), int((x + width) * scale), int((y + height) * scale)))
-print(f"darkest={title.getextrema()[0]} right-gap={window - x - width}")
+darkest, lightest = title.getextrema()
+# Black text on a white bar: without white around it, something else covers the title
+assert lightest > 240, f"the title is covered in {picture_path}"
+print(f"darkest={darkest} right-gap={window - x - width}")

@@ -7,7 +7,7 @@ Add-Type -Namespace Repro -Name Native -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
 [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, out Rect rect);
-[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr window, int command);
+[DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
 [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
 '@
 [void][Repro.Native]::SetProcessDPIAware()
@@ -47,6 +47,8 @@ foreach ($case in $cases) {
 
 	$app.Refresh()
 	$handle = $app.MainWindowHandle
+	# Topmost, so that no other window covers the title in a picture; it can still be deactivated
+	[void][Repro.Native]::SetWindowPos($handle, [IntPtr](-1), 0, 0, 0, 0, 0x13)
 	Switch-To $handle
 	Write-Host "$case active: repro is in front: $([Repro.Native]::GetForegroundWindow() -eq $handle)"
 
