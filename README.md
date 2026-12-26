@@ -41,7 +41,7 @@ CI takes a picture of the window while it is active and while another process's 
 | **Bug: same bar set again** | **106 pt** (the margin for the window buttons stays on the old side) |
 | Workaround: new `TitleBar` | 16 pt |
 
-On Mac Catalyst no title bar dims in these runs, not even the control: switching to another app raises no `Window.Deactivated`.
+On Mac Catalyst no title bar dims in these runs, not even the control: switching to another app raises no `Window.Deactivated` (known: [dotnet/maui#30093](https://github.com/dotnet/maui/issues/30093)).
 
 - [CI run on 11.0.20](https://github.com/TheCodeTraveler/maui-titlebar-set-again-stops-dimming-repro/actions/runs/51909132752) (Windows Server 2025 and Mac Catalyst on macOS 27.0.1)
 - [CI run on .NET MAUI `main`](https://github.com/TheCodeTraveler/maui-titlebar-set-again-stops-dimming-repro/actions/runs/51909158414) (`12.0.0-ci.main.26625.7`, commit `562b128`, Windows): same results
